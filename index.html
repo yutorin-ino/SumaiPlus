@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経費管理 | LEAGUE / Sumai+</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>経費管理アプリ</h1>
+  <div class="subtitle">LEAGUE / Sumai+ 事業経費</div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-add">入力</button>
+    <button class="tab-btn" data-tab="tab-list">一覧</button>
+    <button class="tab-btn" data-tab="tab-summary">集計</button>
+  </div>
+
+  <section id="tab-add" class="tab-panel active">
+    <div class="card">
+      <form id="expenseForm" class="form-grid">
+        <label>日付
+          <input type="date" id="date" required>
+        </label>
+        <label>カテゴリ
+          <select id="category" required></select>
+        </label>
+        <label>金額（円）
+          <input type="number" id="amount" min="0" step="1" required>
+        </label>
+        <label>支払方法
+          <select id="paymentMethod"></select>
+        </label>
+        <label class="full-width">内容
+          <input type="text" id="memo" placeholder="例: Kickstarterサンプル購入">
+        </label>
+        <label class="full-width">備考
+          <input type="text" id="note" placeholder="任意">
+        </label>
+        <label class="full-width">レシート画像（任意）
+          <input type="file" id="receiptFile" accept="image/*" capture="environment">
+        </label>
+        <div class="full-width">
+          <img id="receiptPreview" style="display:none;">
+        </div>
+        <div class="full-width">
+          <button type="submit" class="btn-primary">登録する</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="tab-list" class="tab-panel">
+    <div class="card">
+      <div class="filters">
+        <input type="month" id="filterMonth">
+        <select id="filterCategory">
+          <option value="">全カテゴリ</option>
+        </select>
+        <button class="btn-secondary" id="refreshBtn">再読み込み</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>日付</th><th>カテゴリ</th><th>金額</th><th>内容</th><th>支払方法</th><th>備考</th><th>レシート</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
+      <div class="list-footer">
+        <span>件数: <span id="listCount">0</span></span>
+        <span>合計: <span id="listTotal">¥0</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-summary" class="tab-panel">
+    <div class="card">
+      <div class="filters">
+        <label>対象月: <input type="month" id="summaryMonth"></label>
+      </div>
+      <div class="summary-total">
+        <div class="stat">
+          <div class="label">月合計</div>
+          <div class="value" id="summaryMonthTotal">¥0</div>
+        </div>
+        <div class="stat">
+          <div class="label">件数</div>
+          <div class="value" id="summaryMonthCount">0</div>
+        </div>
+      </div>
+      <div id="categoryBars"></div>
+    </div>
+  </section>
+
+  <div id="status" class="status"></div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
